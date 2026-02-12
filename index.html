@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscador de Órdenes</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#d32f2f">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/1046/1046747.png">
+</head>
+<body>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
+</script>
+
+<div class="container">
+
+    <h1>Buscador de Órdenes</h1>
+
+    <div class="search-section">
+        <input type="text" id="menuSearch" placeholder="Buscar en el menú...">
+        <div id="searchResults" class="results-container"></div>
+    </div>
+
+    <!-- ================= MODAL ================= -->
+    <div id="specificationsModal" class="modal">
+        <div class="modal-content">
+
+            <h2 id="modalTitle">Especificaciones</h2>
+
+            <div id="grillOptions" style="display:none;">
+
+                <div class="option-group">
+                    <label>Término de la carne:</label>
+                    <select id="meatDoneness">
+                        <option value="1/4">1/4 (Rojo)</option>
+                        <option value="1/2">1/2 (Medio)</option>
+                        <option value="3/4">3/4</option>
+                        <option value="Bien cocido">Bien cocido</option>
+                    </select>
+                </div>
+
+                <div class="option-group">
+                    <label>Acompañamientos (Selecciona 2):</label>
+
+                    <div class="sides-grid" id="sidesCheckboxes">
+                        <label><input type="checkbox" name="side" value="Papa a la parrilla"> Papa a la parrilla</label>
+                        <label><input type="checkbox" name="side" value="Elote"> Elote</label>
+                        <label><input type="checkbox" name="side" value="Frijol"> Frijol</label>
+                        <label><input type="checkbox" name="side" value="Arroz"> Arroz</label>
+                        <label><input type="checkbox" name="side" value="Verduras salteadas"> Verduras salteadas</label>
+                        <label><input type="checkbox" name="side" value="Papas fritas"> Papas fritas</label>
+                        <label><input type="checkbox" name="side" value="Ensalada verde"> Ensalada verde</label>
+                        <label><input type="checkbox" name="side" value="Papas gajos"> Papas gajos</label>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <label>Pan o Tortilla:</label>
+                    <select id="breadOrTortilla">
+                        <option value="Pan con ajo">Pan con ajo</option>
+                        <option value="Tortilla">Tortilla</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div id="generalOptions" class="option-group">
+                <label>Observaciones:</label>
+                <textarea id="orderNotes" placeholder="Ej. sin cebolla, extra salsa..."></textarea>
+            </div>
+
+            <div class="modal-buttons">
+                <button id="addOrderBtn" class="btn-primary">Agregar a la orden</button>
+                <button id="cancelBtn" class="btn-secondary">Cancelar</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ================= ORDEN ================= -->
+    <div class="order-section">
+        <h2>Resumen de la Orden</h2>
+
+        <ul id="orderList"></ul>
+
+        <div class="total">
+            Total: Q<span id="orderTotal">0.00</span>
+        </div>
+
+        <button id="clearOrderBtn" class="btn-danger">
+            Limpiar Orden
+        </button>
+
+        <button id="shareOrderBtn" class="btn-success">
+            Compartir Orden (WhatsApp)
+        </button>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
